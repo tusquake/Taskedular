@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.grpc.task";
+option java_outer_classname = "TaskProto";
+
+package task;
+
+// Task message
+message Task {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    bool completed = 4;
+    int64 created_at = 5;
+    string priority = 6;
+}
+
+// Request messages
+message CreateTaskRequest {
+    string title = 1;
+    string description = 2;
+    string priority = 3;
+}
+
+message GetTasksRequest {
+    int32 page = 1;
+    int32 size = 2;
+}
+
+message GetTaskRequest {
+    string id = 1;
+}
+
+message UpdateTaskRequest {
+    string id = 1;
+    string title = 2;
+    string description = 3;
+    bool completed = 4;
+    string priority = 5;
+}
+
+message DeleteTaskRequest {
+    string id = 1;
+}
+
+message StreamTasksRequest {}
+
+// Response messages
+message CreateTaskResponse {
+    Task task = 1;
+    string message = 2;
+}
+
+message GetTasksResponse {
+    repeated Task tasks = 1;
+    int32 total = 2;
+}
+
+message GetTaskResponse {
+    Task task = 1;
+}
+
+message UpdateTaskResponse {
+    Task task = 1;
+    string message = 2;
+}
+
+message DeleteTaskResponse {
+    bool success = 1;
+    string message = 2;
+}
+
+// gRPC Service
+service TaskService {
+    rpc CreateTask(CreateTaskRequest) returns (CreateTaskResponse);
+    rpc GetTasks(GetTasksRequest) returns (GetTasksResponse);
+    rpc GetTask(GetTaskRequest) returns (GetTaskResponse);
+    rpc UpdateTask(UpdateTaskRequest) returns (UpdateTaskResponse);
+    rpc DeleteTask(DeleteTaskRequest) returns (DeleteTaskResponse);
+    rpc StreamTasks(StreamTasksRequest) returns (stream Task);
+}
